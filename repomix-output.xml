@@ -1,0 +1,873 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+producto-integrador/
+  docs/
+    MODELADO.md
+  graficas/
+    memoria_aleatorio.png
+    ops_correlacionado.png
+    optimizacion_nodos.png
+    optimizacion_tiempo.png
+    tiempo_aleatorio.png
+    tiempo_correlacionado.png
+  out/
+    AgenteReglas.class
+    AgenteReglas$Recomendacion.class
+    BacktrackingPoda.class
+    BacktrackingSimple.class
+    Estrategia.class
+    Experimento.class
+    FuerzaBruta.class
+    Instancia.class
+    Main.class
+    Medidor.class
+    ProgramacionDinamica.class
+    Resultado.class
+  resultados/
+    codecarbon_detalle.csv
+    correlacionado.csv
+    experimento.csv
+    optimizacion.csv
+    proxy_teorico.csv
+    sostenibilidad.csv
+  scripts/
+    codecarbon_runner.py
+    graficas.py
+    proxy_teorico.py
+  src/
+    AgenteReglas.class
+    AgenteReglas.java
+    AgenteReglas$Recomendacion.class
+    BacktrackingPoda.class
+    BacktrackingPoda.java
+    BacktrackingSimple.class
+    BacktrackingSimple.java
+    Estrategia.class
+    Estrategia.java
+    Experimento.class
+    Experimento.java
+    FuerzaBruta.class
+    FuerzaBruta.java
+    Instancia.class
+    Instancia.java
+    Main.class
+    Main.java
+    Medidor.class
+    Medidor.java
+    ProgramacionDinamica.class
+    ProgramacionDinamica.java
+    Resultado.class
+    Resultado.java
+  README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="producto-integrador/docs/MODELADO.md">
+# Modelado — Mochila 0/1 (Opción B)
+
+**Problema:** dado un conjunto de n paquetes con peso y valor, y un vehículo/mochila con capacidad W, elegir qué paquetes cargar
+para maximizar el valor total sin exceder la capacidad. Cada paquete se toma completo o no se toma (0/1).
+
+## Entradas
+| Símbolo | Descripción | Dominio |
+|---|---|---|
+| n | número de objetos | entero >= 1 |
+| w[i] | peso del objeto i | entero > 0 |
+| v[i] | valor del objeto i | entero >= 0 |
+| W | capacidad | entero >= 0 |
+
+## Salida
+Vector x ∈ {0,1}^n (`boolean[] seleccion`), con el valor total y el peso total de la selección.
+
+## Restricciones
+- Capacidad: Σ w[i]·x[i] ≤ W
+- Binariedad: x[i] ∈ {0,1}
+- Validación de entrada (arreglos no nulos, misma longitud, pesos > 0, valores ≥ 0, W ≥ 0) en `Instancia`.
+
+## Función objetivo
+Maximizar Σ v[i]·x[i]
+
+## Estructuras de datos
+| Estructura | Uso | Por qué |
+|---|---|---|
+| `int[] pesos`, `int[] valores` | representación de la instancia | acceso O(1), mínima memoria |
+| `long` como máscara de bits | subconjuntos en fuerza bruta | evita crear 2^n objetos |
+| `int[][] dp` de (n+1)×(W+1) | tabla de la PD | permite reconstruir la solución |
+| `boolean[] actual / mejor` | estado del backtracking | backtrack O(1) por paso |
+| `int[] idx` (orden por razón v/w) | backtracking con poda | cota rápida |
+
+## Complejidad (para el reporte)
+| Estrategia | Tiempo | Espacio | Óptimo |
+|---|---|---|---|
+| Fuerza bruta | O(n·2^n) | O(n) | sí |
+| Backtracking sin poda | O(2^n) | O(n) (pila) | sí |
+| Backtracking con poda | O(2^n) peor caso; mucho menor en práctica | O(n) | sí |
+| Prog. dinámica | O(n·W) (pseudo-polinomial) | O(n·W) | sí |
+
+Unidad de "operación" usada en las mediciones: subconjuntos evaluados (FB), nodos visitados (BT), celdas de la tabla (PD).
+</file>
+
+<file path="producto-integrador/resultados/codecarbon_detalle.csv">
+timestamp,project_name,run_id,experiment_id,duration,emissions,emissions_rate,cpu_power,gpu_power,ram_power,cpu_energy,gpu_energy,ram_energy,energy_consumed,water_consumed,country_name,country_iso_code,region,cloud_provider,cloud_region,os,python_version,codecarbon_version,cpu_count,cpu_model,gpu_count,gpu_model,longitude,latitude,ram_total_size,tracking_mode,cpu_utilization_percent,gpu_utilization_percent,ram_utilization_percent,ram_used_gb,on_cloud,pue,wue
+2026-11-29T06:09:25,mochila-experimento,36338677-9f6f-438d-823b-025d681313a3,5b0fa12a-3dd7-45bb-9766-cc326314d9f1,0.7295224420000039,1.3325693442182812e-06,1.8266324207450138e-06,2.2,0.0,10.0,8.033708167777781e-07,0.0,2.007838297222225e-06,2.8112091140000026e-06,0.0,Mexico,MEX,,,,Linux-6.18.44-fc-v880-x86_64-with-glibc2.39,3.12.3,3.3.3,1,Intel(R) Xeon(R) Processor @ 2.10GHz,0,,,,3.898296356201172,machine,0,0,0,0,N,1.0,0.0
+2026-11-29T06:09:25,mochila-correlacionado,7d54fa0b-f71f-495b-8f16-fcf9929ebe26,5b0fa12a-3dd7-45bb-9766-cc326314d9f1,0.5134659749999955,9.316213217598658e-07,1.8143779084093624e-06,2.0961802021846654,0.0,10.0,5.404229136818705e-07,0.0,1.4249399861111044e-06,1.9653628997929745e-06,0.0,Mexico,MEX,,,,Linux-6.18.44-fc-v880-x86_64-with-glibc2.39,3.12.3,3.3.3,1,Intel(R) Xeon(R) Processor @ 2.10GHz,0,,,,3.898296356201172,machine,0,0,0,0,N,1.0,0.0
+2026-11-29T06:09:38,mochila-optimizacion,132d897b-f534-4a12-aba7-325dae2e26f4,5b0fa12a-3dd7-45bb-9766-cc326314d9f1,13.060775417000002,2.4063360962553277e-05,1.8424144198385211e-06,2.1965035435839724,0.0,10.0,1.4486062816257971e-05,0.0,3.627837953333335e-05,5.076444234959132e-05,0.0,Mexico,MEX,,,,Linux-6.18.44-fc-v880-x86_64-with-glibc2.39,3.12.3,3.3.3,1,Intel(R) Xeon(R) Processor @ 2.10GHz,0,,,,3.898296356201172,machine,92.3076923076923,0,9.023076923076923,0.35164114145132214,N,1.0,0.0
+</file>
+
+<file path="producto-integrador/resultados/correlacionado.csv">
+n,capacidad,estrategia,tiempo_ms,memoria_kb,operaciones,valor,calidad,completo
+10,72,Fuerza bruta,0.0254,0.09,1024,276,1.0000,true
+10,72,Backtracking con poda,0.3325,0.39,113,276,1.0000,true
+10,72,Programacion dinamica,0.0428,3.51,730,276,1.0000,true
+20,126,Fuerza bruta,69.9357,0.10,1048576,528,1.0000,true
+20,126,Backtracking con poda,0.0172,0.57,38,528,1.0000,true
+20,126,Programacion dinamica,0.1665,11.03,2540,528,1.0000,true
+30,210,Backtracking con poda,0.1381,0.75,4918,840,1.0000,true
+30,210,Programacion dinamica,0.3744,26.41,6330,840,1.0000,true
+40,283,Backtracking con poda,0.1385,1.15,4481,1129,1.0000,true
+40,283,Programacion dinamica,0.6581,46.42,11360,1129,1.0000,true
+50,361,Backtracking con poda,1.1565,1.38,103358,1433,1.0000,true
+50,361,Programacion dinamica,0.1027,73.27,18100,1433,1.0000,true
+</file>
+
+<file path="producto-integrador/resultados/experimento.csv">
+n,capacidad,estrategia,tiempo_ms,memoria_kb,operaciones,valor,calidad,completo
+10,62,Fuerza bruta,0.0306,0.09,1024,388,1.0000,true
+10,62,Backtracking con poda,0.0252,0.39,18,388,1.0000,true
+10,62,Programacion dinamica,0.0387,3.08,630,388,1.0000,true
+20,146,Fuerza bruta,70.8312,0.10,1048576,799,1.0000,true
+20,146,Backtracking con poda,0.5004,0.57,39,799,1.0000,true
+20,146,Programacion dinamica,0.1714,12.67,2940,799,1.0000,true
+50,361,Backtracking con poda,0.0524,1.38,93,2104,1.0000,true
+50,361,Programacion dinamica,1.1289,73.27,18100,2104,1.0000,true
+100,780,Backtracking con poda,0.0928,2.39,148,4159,1.0000,true
+100,780,Programacion dinamica,0.4863,310.70,78100,4159,1.0000,true
+500,3692,Backtracking con poda,0.7826,16.44,839,20673,1.0000,true
+500,3692,Programacion dinamica,18.8597,7239.65,1846500,20673,1.0000,true
+1000,7489,Backtracking con poda,1.8507,35.51,1347,40888,1.0000,true
+1000,7489,Programacion dinamica,41.8652,29307.70,7490000,40888,1.0000,true
+</file>
+
+<file path="producto-integrador/resultados/optimizacion.csv">
+n,capacidad,estrategia,tiempo_ms,memoria_kb,operaciones,valor,calidad,completo
+10,62,Backtracking (sin poda),0.1210,0.19,1238,388,1.0000,true
+10,62,Backtracking con poda,0.0194,0.39,18,388,1.0000,true
+10,62,Programacion dinamica,0.0381,3.08,630,388,1.0000,true
+15,108,Backtracking (sin poda),0.2538,0.13,37746,561,1.0000,true
+15,108,Backtracking con poda,0.0407,0.48,45,561,1.0000,true
+15,108,Programacion dinamica,0.1133,7.30,1635,561,1.0000,true
+20,146,Backtracking (sin poda),8.3537,0.14,1205496,799,1.0000,true
+20,146,Backtracking con poda,0.7876,0.57,39,799,1.0000,true
+20,146,Programacion dinamica,0.2212,12.67,2940,799,1.0000,true
+25,184,Backtracking (sin poda),106.9198,0.16,36485954,978,1.0000,true
+25,184,Backtracking con poda,0.0182,0.69,50,978,1.0000,true
+25,184,Programacion dinamica,0.2778,19.52,4625,978,1.0000,true
+30,224,Backtracking (sin poda),4105.1543,0.16,1241692647,1140,1.0000,true
+30,224,Backtracking con poda,0.0265,0.75,81,1140,1.0000,true
+30,224,Programacion dinamica,0.4116,28.10,6750,1140,1.0000,true
+</file>
+
+<file path="producto-integrador/resultados/proxy_teorico.csv">
+n,estrategia,log10_ops_teoricas,ops_medidas,log10_ratio_vs_PD
+10,Fuerza bruta,4.010299956639812,1024,1.2179082671415578
+10,Backtracking con poda,3.010299956639812,18,0.2179082671415582
+10,Programacion dinamica,2.792391689498254,630,0.0
+20,Fuerza bruta,7.321629908943605,1048576,3.856247057495187
+20,Backtracking con poda,6.020599913279624,39,2.555217061831206
+20,Programacion dinamica,3.4653828514484184,2940,0.0
+50,Backtracking con poda,15.05149978319906,93,10.795022576957383
+50,Programacion dinamica,4.2564772062416765,18100,0.0
+100,Backtracking con poda,30.10299956639812,148,25.210904963707637
+100,Programacion dinamica,4.892094602690481,78100,0.0
+500,Backtracking con poda,150.5149978319906,839,144.2487661353007
+500,Programacion dinamica,6.266231696689894,1846500,0.0
+1000,Backtracking con poda,301.0299956639812,1347,294.1555718333947
+1000,Programacion dinamica,6.874423830586502,7490000,0.0
+</file>
+
+<file path="producto-integrador/resultados/sostenibilidad.csv">
+modo,emisiones_kgCO2e,energia_kWh,duracion_s,cpu,gpu,ram_GB
+experimento,1.3325693442182812e-06,2.8112091140000026e-06,0.7295224420000039,Intel(R) Xeon(R) Processor @ 2.10GHz,N/A,3.898296356201172
+correlacionado,9.316213217598658e-07,1.9653628997929745e-06,0.5134659749999955,Intel(R) Xeon(R) Processor @ 2.10GHz,N/A,3.898296356201172
+optimizacion,2.4063360962553277e-05,5.076444234959132e-05,13.060775417000002,Intel(R) Xeon(R) Processor @ 2.10GHz,N/A,3.898296356201172
+</file>
+
+<file path="producto-integrador/scripts/codecarbon_runner.py">
+"""Ejecuta las pruebas Java bajo CodeCarbon (que es una librería de Python) y guarda emisiones y energía.
+Uso: python scripts/codecarbon_runner.py   (requiere: pip install codecarbon, y haber compilado en out/)
+Modo offline: no necesita internet; se usa el factor de emisión del país indicado."""
+import csv, platform, subprocess
+from codecarbon import OfflineEmissionsTracker
+
+PAIS = "MEX"
+MODOS = ["experimento", "correlacionado", "optimizacion"]
+filas = []
+for modo in MODOS:
+    tr = OfflineEmissionsTracker(project_name=f"mochila-{modo}", country_iso_code=PAIS,
+                                 output_dir="resultados", output_file="codecarbon_detalle.csv", log_level="error")
+    tr.start()
+    subprocess.run(["java", "-cp", "out", "Main", modo], check=True, stdout=subprocess.DEVNULL)
+    kg = tr.stop()
+    d = tr.final_emissions_data
+    filas.append({"modo": modo, "emisiones_kgCO2e": kg, "energia_kWh": d.energy_consumed,
+                  "duracion_s": d.duration, "cpu": d.cpu_model, "gpu": d.gpu_model or "N/A", "ram_GB": d.ram_total_size})
+    print(modo, f"{kg:.3e} kgCO2e", f"{d.energy_consumed:.3e} kWh")
+
+with open("resultados/sostenibilidad.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=filas[0].keys()); w.writeheader(); w.writerows(filas)
+print("\nEquipo:", platform.platform(), "|", filas[0]["cpu"], "| RAM", filas[0]["ram_GB"], "GB")
+</file>
+
+<file path="producto-integrador/scripts/graficas.py">
+"""Genera las gráficas del reporte a partir de los CSV de resultados/. Uso: python scripts/graficas.py"""
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+def lineas(df, col, ylabel, titulo, salida, logy=True):
+    plt.figure(figsize=(7, 4.2))
+    for est, g in df.groupby("estrategia"):
+        plt.plot(g["n"], g[col], marker="o", label=est)
+    plt.xscale("log"); plt.xlabel("Tamaño de entrada n (escala log)")
+    if logy: plt.yscale("log")
+    plt.ylabel(ylabel); plt.title(titulo); plt.grid(alpha=.3, which="both"); plt.legend()
+    plt.tight_layout(); plt.savefig(salida, dpi=150); plt.close()
+
+# 1) Comparativo, datos aleatorios
+d = pd.read_csv("resultados/experimento.csv")
+lineas(d, "tiempo_ms", "Tiempo (ms)", "Tiempo vs n — datos aleatorios", "graficas/tiempo_aleatorio.png")
+lineas(d, "memoria_kb", "Memoria asignada (KB)", "Memoria vs n — datos aleatorios", "graficas/memoria_aleatorio.png")
+
+# 2) Comparativo, datos correlacionados (caso difícil para la poda)
+c = pd.read_csv("resultados/correlacionado.csv")
+lineas(c, "tiempo_ms", "Tiempo (ms)", "Tiempo vs n — datos correlacionados", "graficas/tiempo_correlacionado.png")
+lineas(c, "operaciones", "Nodos / celdas / subconjuntos", "Operaciones vs n — correlacionados", "graficas/ops_correlacionado.png")
+
+# 3) Optimización antes/después (backtracking sin poda vs con poda)
+o = pd.read_csv("resultados/optimizacion.csv")
+o = o[o["estrategia"].str.startswith("Backtracking")]
+lineas(o, "tiempo_ms", "Tiempo (ms)", "Optimización: antes (sin poda) vs después (con poda)", "graficas/optimizacion_tiempo.png")
+lineas(o, "operaciones", "Nodos visitados", "Optimización: nodos visitados", "graficas/optimizacion_nodos.png")
+p = o.pivot(index="n", columns="estrategia", values="tiempo_ms")
+p["speedup"] = p["Backtracking (sin poda)"] / p["Backtracking con poda"]
+print("Speedup antes/después:\n", p.round(3).to_string())
+print("Gráficas guardadas en graficas/")
+</file>
+
+<file path="producto-integrador/scripts/proxy_teorico.py">
+"""Estimación teórica de consumo (independiente del hardware): operaciones elementales según el orden de complejidad.
+Proxy relativo: FB = n*2^n, BT peor caso = 2^n, PD = n*W. Se compara con las operaciones realmente contadas.
+Uso: python scripts/proxy_teorico.py"""
+import math
+import pandas as pd
+
+d = pd.read_csv("resultados/experimento.csv")
+def teorico(r):
+    n, W, e = r["n"], r["capacidad"], r["estrategia"]
+    if e == "Fuerza bruta": return n * 2 ** n
+    if e.startswith("Backtracking"): return 2 ** n          # peor caso
+    return n * W                                             # PD
+d["ops_teoricas"] = d.apply(teorico, axis=1)
+d["log10_ops_teoricas"] = d["ops_teoricas"].apply(lambda x: math.log10(x))      # legible aunque sea 2^1000
+d["ops_medidas"] = d["operaciones"]
+d["log10_ratio_vs_PD"] = d.apply(lambda r: math.log10(r["ops_teoricas"]) - math.log10(r["n"] * r["capacidad"]), axis=1)
+cols = ["n", "estrategia", "log10_ops_teoricas", "ops_medidas", "log10_ratio_vs_PD"]
+print(d[cols].to_string(index=False, float_format=lambda x: f"{x:.2f}"))
+d[cols].to_csv("resultados/proxy_teorico.csv", index=False)
+print("\nNota: el backtracking usa su peor caso O(2^n); en la práctica poda mucho (ver ops_medidas).")
+</file>
+
+<file path="producto-integrador/src/AgenteReglas.java">
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * MÓDULO DE AGENTE BASADO EN REGLAS (sin IA, solo if/else explícitos).
+ * Toma las métricas REALES medidas por el sistema (tiempo, memoria, calidad) y recomienda una estrategia.
+ *
+ * Reglas (en orden):
+ *   R0. Entrada inválida o sin métricas -> no se recomienda nada y se explica el motivo.
+ *   R1. Descartar estrategias cuyo resultado no está completo (cortadas por tiempo -> sin garantía de óptimo).
+ *   R2. Descartar estrategias cuya memoria medida supera la memoria disponible.
+ *   R3. Si se requiere solución óptima: quedarse con las de calidad = 1.0 y elegir la de menor tiempo medido.
+ *   R4. Si se prioriza velocidad: aceptar calidad >= UMBRAL_CALIDAD y elegir la de menor tiempo medido.
+ *   R5. Si no queda ninguna candidata: informarlo (no se inventa una recomendación).
+ */
+public class AgenteReglas {
+    public static final double UMBRAL_CALIDAD = 0.95;   // calidad mínima aceptable cuando se prioriza velocidad
+    public static final long LIMITE_BT_MS = 5000;        // tope de tiempo para las estrategias exponenciales
+
+    public static class Recomendacion {
+        public final boolean valida;
+        public final String estrategia;    // null si no hay recomendación
+        public final String explicacion;
+        Recomendacion(boolean valida, String estrategia, String explicacion) {
+            this.valida = valida; this.estrategia = estrategia; this.explicacion = explicacion;
+        }
+    }
+
+    /** Punto de entrada completo: valida los datos, ejecuta y mide las estrategias, y decide. */
+    public static Recomendacion recomendarDesdeDatos(int[] pesos, int[] valores, int capacidad,
+                                                     boolean requiereOptimo, long memoriaMaxBytes) {
+        Instancia ins;
+        try {
+            ins = new Instancia(pesos, valores, capacidad);                      // R0
+        } catch (IllegalArgumentException ex) {
+            return new Recomendacion(false, null, "ENTRADA INVALIDA: " + ex.getMessage());
+        }
+        if (memoriaMaxBytes <= 0)
+            return new Recomendacion(false, null, "ENTRADA INVALIDA: la memoria disponible debe ser > 0.");
+
+        List<Resultado> metricas = new ArrayList<>();
+        if (ins.n <= FuerzaBruta.LIMITE_N) metricas.add(Medidor.medir(new FuerzaBruta(), ins));
+        metricas.add(Medidor.medir(new BacktrackingPoda(LIMITE_BT_MS), ins));
+        metricas.add(Medidor.medir(new ProgramacionDinamica(), ins));
+        Medidor.asignarCalidad(metricas);
+        return decidir(ins, metricas, requiereOptimo, memoriaMaxBytes);
+    }
+
+    /** Aplica las reglas sobre métricas ya medidas. */
+    public static Recomendacion decidir(Instancia ins, List<Resultado> metricas,
+                                        boolean requiereOptimo, long memoriaMaxBytes) {
+        if (metricas == null || metricas.isEmpty())
+            return new Recomendacion(false, null, "ENTRADA INVALIDA: no hay métricas medidas.");
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("Entrada: n=%d, capacidad=%d, requiere óptimo=%s, memoria máx=%.0f KB.%n",
+                ins.n, ins.capacidad, requiereOptimo ? "sí" : "no", memoriaMaxBytes / 1024.0));
+        sb.append("Métricas medidas:\n");
+        for (Resultado r : metricas)
+            sb.append(String.format("  - %s: %.3f ms, %.1f KB, calidad %.4f%s%n", r.estrategia, r.tiempoMs(),
+                    r.memoriaKb(), r.calidad, r.completo ? "" : " (cortada por tiempo)"));
+        if (ins.n > FuerzaBruta.LIMITE_N)
+            sb.append("  - Fuerza bruta no se ejecutó: n > " + FuerzaBruta.LIMITE_N + " (crecimiento 2^n).\n");
+
+        Resultado elegida = null;
+        for (Resultado r : metricas) {
+            if (!r.completo) continue;                                           // R1
+            if (r.memoriaBytes > memoriaMaxBytes) {                              // R2
+                sb.append("  * Descartada por memoria: " + r.estrategia + String.format(" (%.1f KB)%n", r.memoriaKb()));
+                continue;
+            }
+            double minCalidad = requiereOptimo ? 1.0 : UMBRAL_CALIDAD;           // R3 / R4
+            if (r.calidad < minCalidad) continue;
+            if (elegida == null || r.tiempoNs < elegida.tiempoNs) elegida = r;
+        }
+
+        if (elegida == null) {                                                   // R5
+            sb.append("RESULTADO: ninguna estrategia cumple las restricciones con los datos medidos.");
+            return new Recomendacion(true, null, sb.toString());
+        }
+        sb.append(String.format("RECOMENDACIÓN: %s. Cumple la calidad exigida (%.4f) y es la más rápida entre las "
+                + "candidatas (%.3f ms).", elegida.estrategia, elegida.calidad, elegida.tiempoMs()));
+        return new Recomendacion(true, elegida.estrategia, sb.toString());
+    }
+}
+</file>
+
+<file path="producto-integrador/src/BacktrackingPoda.java">
+import java.util.Arrays;
+
+/**
+ * ESTRATEGIA 1 (Unidad 2) + OPTIMIZACIÓN: Backtracking con poda por cota superior.
+ * Mejoras sobre BacktrackingSimple:
+ *   1) Ordena los objetos por valor/peso descendente (la primera rama ya es la solución voraz -> buen "mejor" inicial).
+ *   2) Poda: si valor_actual + cota(mochila fraccionaria) <= mejor, la rama no puede mejorar -> se descarta.
+ * Sigue siendo O(2^n) en el peor caso, pero en la práctica poda la gran mayoría del árbol.
+ */
+public class BacktrackingPoda implements Estrategia {
+    private final long limiteMs;
+    private int n, cap; private int[] w, v, idx;
+    private boolean[] actual, mejorSel; private int mejor; private long nodos, deadlineNs; private boolean abortado;
+
+    public BacktrackingPoda(long limiteMs) { this.limiteMs = limiteMs; }
+    public String nombre() { return "Backtracking con poda"; }
+
+    public Resultado resolver(Instancia ins) {
+        n = ins.n; cap = ins.capacidad;
+        Integer[] orden = new Integer[n];
+        for (int i = 0; i < n; i++) orden[i] = i;
+        // ordenar por razón valor/peso descendente (comparación cruzada, sin decimales)
+        Arrays.sort(orden, (a, b) -> Long.compare((long) ins.valores[b] * ins.pesos[a], (long) ins.valores[a] * ins.pesos[b]));
+        idx = new int[n]; w = new int[n]; v = new int[n];
+        for (int k = 0; k < n; k++) { idx[k] = orden[k]; w[k] = ins.pesos[idx[k]]; v[k] = ins.valores[idx[k]]; }
+
+        actual = new boolean[n]; mejorSel = new boolean[n];
+        mejor = 0; nodos = 0; abortado = false;
+        deadlineNs = System.nanoTime() + limiteMs * 1_000_000L;
+        bt(0, 0, 0);
+
+        Resultado r = new Resultado(nombre());
+        r.seleccion = new boolean[n];
+        for (int k = 0; k < n; k++) if (mejorSel[k]) { r.seleccion[idx[k]] = true; r.peso += w[k]; }
+        r.valor = mejor; r.operaciones = nodos; r.completo = !abortado;
+        return r;
+    }
+
+    /** Cota superior: llena lo que queda de mochila permitiendo fraccionar el último objeto. */
+    private long cota(int k, int restante) {
+        double suma = 0;
+        for (int j = k; j < n; j++) {
+            if (w[j] <= restante) { restante -= w[j]; suma += v[j]; }
+            else { suma += (double) v[j] * restante / w[j]; break; }
+        }
+        return (long) Math.floor(suma);   // valores enteros -> el óptimo no puede superar el piso de la cota
+    }
+
+    private void bt(int k, int peso, int valor) {
+        if (abortado) return;
+        nodos++;
+        if ((nodos & 4095) == 0 && System.nanoTime() > deadlineNs) { abortado = true; return; }
+        if (valor > mejor) { mejor = valor; System.arraycopy(actual, 0, mejorSel, 0, n); }
+        if (k == n) return;
+        if (valor + cota(k, cap - peso) <= mejor) return;      // PODA
+        if (peso + w[k] <= cap) {
+            actual[k] = true;
+            bt(k + 1, peso + w[k], valor + v[k]);
+            actual[k] = false;
+        }
+        bt(k + 1, peso, valor);
+    }
+}
+</file>
+
+<file path="producto-integrador/src/BacktrackingSimple.java">
+/**
+ * Backtracking SIN poda por cota (VERSIÓN INICIAL, base para la comparación antes/después).
+ * Solo descarta ramas que ya exceden la capacidad. Peor caso: O(2^n).
+ */
+public class BacktrackingSimple implements Estrategia {
+    private final long limiteMs;
+    private Instancia ins; private Resultado res;
+    private boolean[] actual; private int mejor; private long nodos; private long deadlineNs; private boolean abortado;
+
+    public BacktrackingSimple(long limiteMs) { this.limiteMs = limiteMs; }
+    public String nombre() { return "Backtracking (sin poda)"; }
+
+    public Resultado resolver(Instancia ins) {
+        this.ins = ins; res = new Resultado(nombre());
+        actual = new boolean[ins.n]; res.seleccion = new boolean[ins.n];
+        mejor = 0; nodos = 0; abortado = false;
+        deadlineNs = System.nanoTime() + limiteMs * 1_000_000L;
+        bt(0, 0, 0);
+        for (int i = 0; i < ins.n; i++) if (res.seleccion[i]) res.peso += ins.pesos[i];
+        res.valor = mejor; res.operaciones = nodos; res.completo = !abortado;
+        return res;
+    }
+
+    private void bt(int i, int peso, int valor) {
+        if (abortado) return;
+        nodos++;
+        if ((nodos & 4095) == 0 && System.nanoTime() > deadlineNs) { abortado = true; return; }
+        if (valor > mejor) { mejor = valor; System.arraycopy(actual, 0, res.seleccion, 0, ins.n); }
+        if (i == ins.n) return;
+        if (peso + ins.pesos[i] <= ins.capacidad) {          // rama "tomar"
+            actual[i] = true;
+            bt(i + 1, peso + ins.pesos[i], valor + ins.valores[i]);
+            actual[i] = false;
+        }
+        bt(i + 1, peso, valor);                               // rama "no tomar"
+    }
+}
+</file>
+
+<file path="producto-integrador/src/Estrategia.java">
+/** Contrato común de todas las estrategias: reciben una instancia y devuelven una solución. */
+public interface Estrategia {
+    String nombre();
+    Resultado resolver(Instancia ins);
+}
+</file>
+
+<file path="producto-integrador/src/Experimento.java">
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Corre las pruebas con tamaños crecientes y guarda CSV para graficar (tiempo, memoria, calidad). */
+public class Experimento {
+    static final int[] TAMANOS = {10, 20, 50, 100, 500, 1000};   // aleatorio
+    static final int[] TAMANOS_CORR = {10, 20, 30, 40, 50};   // >= 5 tamaños crecientes
+    static final long SEMILLA = 42;                               // reproducibilidad
+    static final int REPS = 3;
+    static final String CABECERA = "n,capacidad,estrategia,tiempo_ms,memoria_kb,operaciones,valor,calidad,completo";
+
+    /** Comparación de las 3 estrategias obligatorias. */
+    public static void correrComparativo(String ruta) throws Exception { correrComparativo(ruta, false); }
+
+    public static void correrComparativo(String ruta, boolean corr) throws Exception {
+        calentar();
+        try (PrintWriter out = new PrintWriter(ruta)) {
+            out.println(CABECERA);
+            for (int n : (corr ? TAMANOS_CORR : TAMANOS)) {
+                Instancia ins = corr ? Instancia.correlacionada(n, SEMILLA) : Instancia.aleatoria(n, SEMILLA);
+                List<Resultado> rs = new ArrayList<>();
+                if (n <= FuerzaBruta.LIMITE_N) rs.add(Medidor.medirMediana(new FuerzaBruta(), ins, REPS));
+                rs.add(Medidor.medirMediana(new BacktrackingPoda(AgenteReglas.LIMITE_BT_MS), ins, REPS));
+                rs.add(Medidor.medirMediana(new ProgramacionDinamica(), ins, REPS));
+                Medidor.asignarCalidad(rs);
+                for (Resultado r : rs) { escribir(out, ins, r); System.out.println("n=" + n + "  " + r); }
+            }
+        }
+        System.out.println("-> guardado en " + ruta);
+    }
+
+    /** OPTIMIZACIÓN: backtracking sin poda (antes) vs con poda + orden por razón (después). */
+    public static void correrOptimizacion(String ruta) throws Exception {
+        int[] tamanos = {10, 15, 20, 25, 30};
+        calentar();
+        try (PrintWriter out = new PrintWriter(ruta)) {
+            out.println(CABECERA);
+            for (int n : tamanos) {
+                Instancia ins = Instancia.aleatoria(n, SEMILLA);
+                List<Resultado> rs = new ArrayList<>();
+                rs.add(Medidor.medirMediana(new BacktrackingSimple(10000), ins, REPS));
+                rs.add(Medidor.medirMediana(new BacktrackingPoda(10000), ins, REPS));
+                rs.add(Medidor.medir(new ProgramacionDinamica(), ins));   // referencia exacta de calidad
+                Medidor.asignarCalidad(rs);
+                for (Resultado r : rs) { escribir(out, ins, r); System.out.println("n=" + n + "  " + r); }
+            }
+        }
+        System.out.println("-> guardado en " + ruta);
+    }
+
+    private static void escribir(PrintWriter out, Instancia ins, Resultado r) {
+        out.printf(java.util.Locale.US, "%d,%d,%s,%.4f,%.2f,%d,%d,%.4f,%b%n", ins.n, ins.capacidad, r.estrategia,
+                r.tiempoMs(), r.memoriaKb(), r.operaciones, r.valor, r.calidad, r.completo);
+    }
+
+    /** Calentamiento del JIT para que las primeras mediciones no salgan infladas. */
+    private static void calentar() {
+        Instancia w = Instancia.aleatoria(18, 1);
+        for (int i = 0; i < 5; i++) {
+            new FuerzaBruta().resolver(w); new BacktrackingPoda(1000).resolver(w); new ProgramacionDinamica().resolver(w);
+        }
+    }
+}
+</file>
+
+<file path="producto-integrador/src/FuerzaBruta.java">
+/**
+ * ALGORITMO BASE. Evalúa los 2^n subconjuntos usando una máscara de bits.
+ * Tiempo: O(n * 2^n). Espacio: O(n). Solo es viable para n pequeño.
+ */
+public class FuerzaBruta implements Estrategia {
+    public static final int LIMITE_N = 25;   // 2^25 ya es ~33 millones de subconjuntos
+
+    public String nombre() { return "Fuerza bruta"; }
+
+    public Resultado resolver(Instancia ins) {
+        if (ins.n > LIMITE_N)
+            throw new IllegalArgumentException("Fuerza bruta no es viable para n > " + LIMITE_N);
+        Resultado r = new Resultado(nombre());
+        long mejorMask = 0; int mejorV = 0; long ops = 0;
+        long total = 1L << ins.n;
+        for (long mask = 0; mask < total; mask++) {
+            int p = 0, v = 0;
+            for (int i = 0; i < ins.n; i++)
+                if (((mask >> i) & 1L) == 1L) { p += ins.pesos[i]; v += ins.valores[i]; }
+            ops++;
+            if (p <= ins.capacidad && v > mejorV) { mejorV = v; mejorMask = mask; }
+        }
+        r.seleccion = new boolean[ins.n];
+        for (int i = 0; i < ins.n; i++) {
+            r.seleccion[i] = ((mejorMask >> i) & 1L) == 1L;
+            if (r.seleccion[i]) r.peso += ins.pesos[i];
+        }
+        r.valor = mejorV;
+        r.operaciones = ops;
+        return r;
+    }
+}
+</file>
+
+<file path="producto-integrador/src/Instancia.java">
+import java.util.Random;
+
+/** Instancia del problema de la mochila 0/1: n objetos, cada uno con peso y valor, y una capacidad W. */
+public class Instancia {
+    public final int n;
+    public final int capacidad;
+    public final int[] pesos;
+    public final int[] valores;
+
+    /** Valida la entrada (los casos inválidos lanzan IllegalArgumentException con un mensaje claro). */
+    public Instancia(int[] pesos, int[] valores, int capacidad) {
+        if (pesos == null || valores == null)
+            throw new IllegalArgumentException("Los arreglos de pesos y valores no pueden ser nulos.");
+        if (pesos.length == 0)
+            throw new IllegalArgumentException("Se requiere al menos un objeto (n >= 1).");
+        if (pesos.length != valores.length)
+            throw new IllegalArgumentException("pesos y valores deben tener la misma longitud.");
+        if (capacidad < 0)
+            throw new IllegalArgumentException("La capacidad no puede ser negativa.");
+        for (int i = 0; i < pesos.length; i++) {
+            if (pesos[i] <= 0) throw new IllegalArgumentException("El peso del objeto " + i + " debe ser > 0.");
+            if (valores[i] < 0) throw new IllegalArgumentException("El valor del objeto " + i + " no puede ser negativo.");
+        }
+        this.n = pesos.length;
+        this.capacidad = capacidad;
+        this.pesos = pesos.clone();
+        this.valores = valores.clone();
+    }
+
+    /** Genera una instancia reproducible (misma semilla = mismos datos). Capacidad = 50% del peso total. */
+    public static Instancia aleatoria(int n, long semilla) {
+        Random r = new Random(semilla);
+        int[] p = new int[n], v = new int[n];
+        int suma = 0;
+        for (int i = 0; i < n; i++) {
+            p[i] = 1 + r.nextInt(30);
+            v[i] = 1 + r.nextInt(100);
+            suma += p[i];
+        }
+        return new Instancia(p, v, Math.max(1, suma / 2));
+    }
+
+    /** Instancia "fuertemente correlacionada" (valor = 3*peso + 10): el caso difícil para la poda por cota. */
+    public static Instancia correlacionada(int n, long semilla) {
+        Random r = new Random(semilla);
+        int[] p = new int[n], v = new int[n];
+        int suma = 0;
+        for (int i = 0; i < n; i++) { p[i] = 1 + r.nextInt(30); v[i] = 3 * p[i] + 10; suma += p[i]; }
+        return new Instancia(p, v, Math.max(1, suma / 2));
+    }
+}
+</file>
+
+<file path="producto-integrador/src/Main.java">
+/** Punto de entrada.  Uso: java -cp out Main [demo | experimento | optimizacion | agente] */
+public class Main {
+    public static void main(String[] args) throws Exception {
+        String modo = args.length > 0 ? args[0] : "demo";
+        switch (modo) {
+            case "demo": demo(); break;
+            case "experimento": Experimento.correrComparativo("resultados/experimento.csv"); break;
+            case "correlacionado": Experimento.correrComparativo("resultados/correlacionado.csv", true); break;
+            case "optimizacion": Experimento.correrOptimizacion("resultados/optimizacion.csv"); break;
+            case "agente": escenariosAgente(); break;
+            default: System.out.println("Modo desconocido. Usa: demo | experimento | optimizacion | agente");
+        }
+    }
+
+    static void demo() {
+        Instancia ins = Instancia.aleatoria(15, 42);
+        System.out.println("Instancia n=" + ins.n + ", capacidad=" + ins.capacidad);
+        java.util.List<Resultado> rs = new java.util.ArrayList<>();
+        rs.add(Medidor.medir(new FuerzaBruta(), ins));
+        rs.add(Medidor.medir(new BacktrackingPoda(5000), ins));
+        rs.add(Medidor.medir(new ProgramacionDinamica(), ins));
+        Medidor.asignarCalidad(rs);
+        rs.forEach(System.out::println);
+    }
+
+    /** 3 escenarios obligatorios para el agente: normal, límite e inválido. */
+    static void escenariosAgente() {
+        long MB = 1024 * 1024;
+        System.out.println("=== ESCENARIO 1: NORMAL (n=50, se requiere óptimo, 256 MB) ===");
+        Instancia a = Instancia.aleatoria(50, 42);
+        System.out.println(AgenteReglas.recomendarDesdeDatos(a.pesos, a.valores, a.capacidad, true, 256 * MB).explicacion);
+
+        System.out.println("\n=== ESCENARIO 2: LIMITE (n=1000, memoria disponible solo 8 MB) ===");
+        Instancia b = Instancia.aleatoria(1000, 42);
+        System.out.println(AgenteReglas.recomendarDesdeDatos(b.pesos, b.valores, b.capacidad, true, 8 * MB).explicacion);
+
+        System.out.println("\n=== ESCENARIO 3: INVALIDO (peso negativo) ===");
+        System.out.println(AgenteReglas.recomendarDesdeDatos(new int[]{5, -3, 4}, new int[]{10, 20, 30}, 8, true, 256 * MB).explicacion);
+    }
+}
+</file>
+
+<file path="producto-integrador/src/Medidor.java">
+import java.lang.management.ManagementFactory;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Mide tiempo (System.nanoTime) y memoria (bytes asignados por el hilo, vía ThreadMXBean) de cualquier estrategia,
+ * valida que la solución sea factible y calcula la calidad frente a la mejor solución conocida.
+ * Memoria: se usa "bytes asignados" porque es determinista; medir Runtime.totalMemory-freeMemory es ruidoso por el GC.
+ */
+public class Medidor {
+    private static final com.sun.management.ThreadMXBean MX =
+            (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+
+    /** Una ejecución medida. */
+    public static Resultado medir(Estrategia e, Instancia ins) {
+        long id = Thread.currentThread().threadId();
+        long m0 = MX.getThreadAllocatedBytes(id);
+        long t0 = System.nanoTime();
+        Resultado r = e.resolver(ins);
+        r.tiempoNs = System.nanoTime() - t0;
+        r.memoriaBytes = MX.getThreadAllocatedBytes(id) - m0;
+        verificar(ins, r);
+        return r;
+    }
+
+    /** Repite 'reps' veces y devuelve la ejecución de mediana (reduce ruido del JIT/GC). */
+    public static Resultado medirMediana(Estrategia e, Instancia ins, int reps) {
+        List<Resultado> lista = new ArrayList<>();
+        for (int i = 0; i < reps; i++) lista.add(medir(e, ins));
+        lista.sort((a, b) -> Long.compare(a.tiempoNs, b.tiempoNs));
+        return lista.get(reps / 2);
+    }
+
+    /** Comprueba que la selección sea consistente con el valor/peso reportado y que respete la capacidad. */
+    private static void verificar(Instancia ins, Resultado r) {
+        int p = 0, v = 0;
+        for (int i = 0; i < ins.n; i++) if (r.seleccion[i]) { p += ins.pesos[i]; v += ins.valores[i]; }
+        if (p != r.peso || v != r.valor || p > ins.capacidad)
+            throw new IllegalStateException("Solución inválida en " + r.estrategia);
+    }
+
+    /** calidad = valor / mejor valor conocido entre los resultados dados (1.0 = óptimo). */
+    public static void asignarCalidad(List<Resultado> resultados) {
+        int mejor = 0;
+        for (Resultado r : resultados) mejor = Math.max(mejor, r.valor);
+        for (Resultado r : resultados) r.calidad = mejor == 0 ? 1.0 : (double) r.valor / mejor;
+    }
+}
+</file>
+
+<file path="producto-integrador/src/ProgramacionDinamica.java">
+/**
+ * ESTRATEGIA 2 (Unidad 3): Programación dinámica para la mochila 0/1.
+ * dp[i][c] = mejor valor usando los primeros i objetos con capacidad c.
+ *   dp[i][c] = max( dp[i-1][c],  dp[i-1][c - w_i] + v_i )   (si c >= w_i)
+ * Tiempo: O(n*W). Espacio: O(n*W) (se guarda la tabla completa para reconstruir la solución).
+ * Es pseudo-polinomial: depende del valor numérico de W, no solo de n.
+ */
+public class ProgramacionDinamica implements Estrategia {
+    public String nombre() { return "Programacion dinamica"; }
+
+    public Resultado resolver(Instancia ins) {
+        int n = ins.n, W = ins.capacidad;
+        int[][] dp = new int[n + 1][W + 1];
+        long ops = 0;
+        for (int i = 1; i <= n; i++) {
+            int wi = ins.pesos[i - 1], vi = ins.valores[i - 1];
+            for (int c = 0; c <= W; c++) {
+                dp[i][c] = dp[i - 1][c];
+                if (c >= wi && dp[i - 1][c - wi] + vi > dp[i][c]) dp[i][c] = dp[i - 1][c - wi] + vi;
+                ops++;
+            }
+        }
+        Resultado r = new Resultado(nombre());
+        r.seleccion = new boolean[n];
+        int c = W;
+        for (int i = n; i >= 1; i--) {                 // reconstrucción hacia atrás
+            if (dp[i][c] != dp[i - 1][c]) { r.seleccion[i - 1] = true; c -= ins.pesos[i - 1]; r.peso += ins.pesos[i - 1]; }
+        }
+        r.valor = dp[n][W]; r.operaciones = ops;
+        return r;
+    }
+}
+</file>
+
+<file path="producto-integrador/src/Resultado.java">
+/** Resultado de ejecutar una estrategia: solución + métricas medidas. */
+public class Resultado {
+    public final String estrategia;
+    public int valor;                 // valor total de los objetos elegidos
+    public int peso;                  // peso total de los objetos elegidos
+    public boolean[] seleccion;       // seleccion[i] = true si el objeto i va en la mochila
+    public long tiempoNs;             // tiempo de ejecución
+    public long memoriaBytes;         // bytes asignados por el hilo durante la ejecución
+    public long operaciones;          // unidad natural: subconjuntos (FB), nodos (BT), celdas de tabla (DP)
+    public boolean completo = true;   // false si se cortó por límite de tiempo (no se garantiza óptimo)
+    public double calidad = Double.NaN; // valor / mejor valor conocido (1.0 = óptimo)
+
+    public Resultado(String estrategia) { this.estrategia = estrategia; }
+
+    public double tiempoMs()  { return tiempoNs / 1e6; }
+    public double memoriaKb() { return memoriaBytes / 1024.0; }
+
+    @Override public String toString() {
+        return String.format("%-28s valor=%-6d peso=%-6d t=%10.3f ms  mem=%10.1f KB  ops=%-12d calidad=%.4f%s",
+                estrategia, valor, peso, tiempoMs(), memoriaKb(), operaciones, calidad,
+                completo ? "" : "  [CORTADO POR TIEMPO]");
+    }
+}
+</file>
+
+<file path="producto-integrador/README.md">
+# Producto Integrador — Análisis de Algoritmos (Mochila 0/1, Java)
+
+## Requisitos
+- JDK 17+ (probado con 21). Para gráficas y CodeCarbon (siguiente fase): Python 3 con `matplotlib`, `pandas`, `codecarbon`.
+
+## Compilar
+    mkdir -p out && javac -d out src/*.java
+
+## Ejecutar
+    java -Dstdout.encoding=UTF-8 -cp out Main demo          # una instancia pequeña, 3 estrategias
+    java -Dstdout.encoding=UTF-8 -cp out Main experimento   # 6 tamaños -> resultados/experimento.csv
+    java -Dstdout.encoding=UTF-8 -cp out Main optimizacion  # antes/después -> resultados/optimizacion.csv
+    java -Dstdout.encoding=UTF-8 -cp out Main agente        # 3 escenarios del agente de reglas
+
+Semilla fija (42): los resultados son reproducibles en datos; los tiempos varían según el hardware.
+
+## Estructura
+    src/Instancia, Resultado, Estrategia   modelo
+    src/FuerzaBruta                        algoritmo base
+    src/BacktrackingSimple / Poda          estrategia 1 (antes / después de optimizar)
+    src/ProgramacionDinamica               estrategia 2
+    src/Medidor                            tiempo, memoria, validación, calidad
+    src/AgenteReglas                       agente basado en reglas
+    src/Experimento, Main                  pruebas y punto de entrada
+    docs/MODELADO.md                       modelado formal y complejidad
+
+## Fase 2: datos correlacionados, gráficas y sostenibilidad
+    java -Dstdout.encoding=UTF-8 -cp out Main correlacionado   # caso difícil para la poda
+    pip install matplotlib pandas codecarbon
+    python scripts/graficas.py          # PNG en graficas/
+    python scripts/proxy_teorico.py     # estimación teórica por orden de complejidad
+    python scripts/codecarbon_runner.py # emisiones reales (CodeCarbon, modo offline, país MEX)
+Los resultados incluidos en resultados/ se generaron en un entorno de prueba: **vuelve a correr todo en la computadora del equipo**
+y reporta ese hardware (CodeCarbon guarda CPU y RAM en resultados/sostenibilidad.csv).
+</file>
+
+</files>
